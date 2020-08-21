@@ -1,9 +1,38 @@
-Welcome to the skype to Rocket.Chat bridge wiki!
+# Welcome to the skype to Rocket.Chat bridge wiki!
 
-Features
+## Features
 
-Installation
+### Skype -> Rocket.Chat
 
-How it work ?
+* Rich Text
+* File attachment
+* URL
+* Quote message
+* Quote Rich text
 
-Work in progress.
+### Rocket.Chat -> Skype
+
+* Plain text message (no plan to support rich text due the Azure bot has limitation on supporting rich text.)
+* File attachment (only media files and gif is supported. Bot at Azure not supported yet to send an attachments from bots such as PDF. A bots in Skype can send only media attachments (video, audio) due to security concerns with sending potentially dangerous files. In future when I have time , i might change the attachment using SkPy library.)
+* URL
+
+## Installation
+
+## How it work ?
+
+This is an overview how it work.
+
+### Skype to Rocket.Chat
+
+It rely on SkPy to retrieve message from the group chat. The skype bot account in the group chat wouldn't send the message detail to the webhook endpoint unless it's name was mention or the message to all.
+
+![Skype To Rocket Chat](SkypeToRocketChat.png)
+
+### Rocket.Chat to Skype
+
+## Why we build it ?
+
+
+## Work in progress.
+
+* Build docker image
