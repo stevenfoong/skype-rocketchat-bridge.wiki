@@ -41,5 +41,9 @@ For voice message, the script will base on the URL link in the message, download
 
 ### Rocket.Chat to Skype
 
+![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype.png)
+
+![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype-Attachment.png)
+
 ## Why we build it ?
 
