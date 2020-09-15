@@ -43,7 +43,11 @@ For voice message, the script will base on the URL link in the message, download
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype.png)
 
+When there is new message in the selected group chat, Rocketchat webhook capture the message and send it to the python script. Then the script will pass the message to skype using Azure bot API interface base the channel mapping configuration.
+
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype-Attachment.png)
+
+For message that has attachment, the script will download the attachment from Rocketchat using API interface and send it to skype using Azure bot API.
 
 ## Why we build it ?
 
