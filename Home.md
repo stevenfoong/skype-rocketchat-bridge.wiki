@@ -19,6 +19,147 @@
 
 ## Installation
 
+### Register a bot service at Azure.
+
+Please base on [official guide](https://docs.microsoft.com/en-us/azure/bot-service/bot-service-quickstart-registration) to register a bot channel at azure.
+
+In the registration process, you will receive an Application ID and client secret. This is the value for environment variable `SKYPE_BOT_ID` and `SKYPE_BOT_SECRET`.
+
+### Create a bot account in RocketChat.
+
+Please base on [official guide](https://docs.rocket.chat/guides/bots/create-and-run-a-bot) to create a bot account in RocketChat.
+
+Log in RocketChat using the newly create bot account then follow this [guide](https://martinschoeler.github.io/docs-1/developer-guides/rest-api/personal-access-tokens/) to create personal access token. This is the value for environment variable `ROCKETCHAT_X_Auth_Token` and `ROCKETCHAT_X_User_Id`.
+
+### Configure webhooks in rocket chat.
+
+You will need to configure 1 incoming WebHook and 2 outgoing WebHook. You can follow this [guide](https://docs.rocket.chat/guides/administrator-guides/integrations) to configure WebHook.
+
+First incoming WebHook is for RocketBridge.py to send message. You can name it Message from skype. Here is the script.
+
+```
+class Script {
+  process_incoming_request({ request }) {
+    var content = request.content;
+
+    var message_icon = ":chipmunk:";
+    var attachments = [{}];
+    var text = '';
+    var username = "skype";
+    var channel = '';
+
+    if(content.event){
+      username = content.event;
+    }
+    
+    if(content.emoji){
+      message_icon = content.emoji;
+    }
+
+    if(content.attachment)
+    {
+      for(var key in content.attachment){
+        attachments[0][key] = content.attachment[key];
+      }
+    }
+
+    if(content.channel){
+      channel = content.channel;
+    } else {
+      channel = "debug-channel";
+    }
+    
+    if(content.from.name){
+      username = content.from.name;
+    } else {
+      username = content.from.id;
+    }
+    
+    if(content.avatar){
+      icon_url = content.avatar;
+    } else {
+      icon_url = "https://vignette.wikia.nocookie.net/logopedia/images/f/fb/Skype_Logo_2019.svg/revision/latest/scale-to-width-down/340?cb=20191207211056";
+    }
+    
+    if(content.conversation){
+      //text = content.text + "*" + content.conversation.id;
+      text = content.text;
+    } else {
+      text = content.text;
+    }
+    
+    
+    // channel = content.channel;
+
+    // background debug
+    console.log(content);
+
+    return {
+      content: {
+        username: username,
+        //icon_emoji: message_icon,
+        icon_url: icon_url,
+        text: text,
+        channel: channel,
+        attachments: attachments
+      }
+    };
+  }
+}
+```
+After you create this incoming WebHook, you will find the WebHook URL in the configuration page. This is the value for environment variable `ROCKETCHAT_URL`.
+
+Secondly is to create an Outgoing Webhook, Message Sent will trigger the event.
+
+This is the script.
+
+```
+class Script {
+        prepare_outgoing_request({ request }) {
+          console.log(request.data);
+            if (request.data.bot) {
+                //Don't repost messages from the bot.
+                return { };
+            } else if (request.data.user_name == "skype.bot") {
+                //Don't repost messages from the bot.
+                return { };
+            } else {
+                return {
+                    url: request.url,
+                    method: 'POST',
+                    headers: {"ContentType":"application/json","Content-type":"application/json"},
+                    data : request.data,  
+                };
+            }
+        }
+    }
+```
+
+Lastly is to create an Outgoing Webhook trigger when File Uploaded.
+
+Here is the script.
+```
+class Script {
+        prepare_outgoing_request({ request }) {
+          console.log(request.data);
+            if (request.data.bot) {
+                //Don't repost messages from the bot.
+                return { };
+            } else if (request.data.user_name == "skype.bot") {
+                //Don't repost messages from the bot.
+                return { };
+            } else {
+                return {
+                    url: request.url,
+                    method: 'POST',
+                    headers: {"ContentType":"application/json","Content-type":"application/json"},
+                    data : request.data,  
+                };
+            }
+        }
+    }
+```
+
 ## How it work ?
 
 This is an overview how it work.
@@ -51,3 +192,6 @@ For message that has attachment, the script will download the attachment from Ro
 
 ## Why we build it ?
 
+## Things need to be done
+
+* Handle message send from bot
