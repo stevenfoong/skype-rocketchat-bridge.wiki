@@ -35,6 +35,10 @@ Each group chat that need to bridge the message will need to include the skype a
 
 For message that has attachment, the script will upload the attachment into Rocketchat using API interface. (I cant figure out how to upload attachment in Rocketchat webhook. If anyone know how, please guide me.)
 
+![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/SkypeToRocketChat-VoiceMessage.png)
+
+For voice message, the script will base on the URL link in the message, download the audio clip from the Skype API and upload to Rocketchat using API.
+
 ### Rocket.Chat to Skype
 
 ## Why we build it ?
