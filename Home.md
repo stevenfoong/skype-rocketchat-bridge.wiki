@@ -9,6 +9,7 @@
 * URL
 * Quote message
 * Quote Rich text
+* Voice Message
 
 ### Rocket.Chat -> Skype
 
