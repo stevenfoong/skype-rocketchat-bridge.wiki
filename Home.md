@@ -29,7 +29,11 @@ It rely on SkPy to retrieve message from the group chat. The skype bot account i
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/SkypeToRocketChat.png)
 
-Each group chat that need to bridge the message will need to include the skype account that use by SkPy and the Azure bot. Any new message send to the group chat, SkPy will capture and process it then send it to Rocket.Chat using Webhook configure at Rocket.Chat.
+Each group chat that need to bridge the message will need to include the skype account that use by SkPy and the Azure bot. Any new message send to the group chat, SkPy will capture and process it then send it to RocketChat using Webhook configure at RocketChat.
+
+![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/SkypeToRocketChat-Attachment.png)
+
+For message that has attachment, the script will upload the attachment into Rocketchat using API interface. (I cant figure out how to upload attachment in Rocketchat webhook. If anyone know how, please guide me.)
 
 ### Rocket.Chat to Skype
 
