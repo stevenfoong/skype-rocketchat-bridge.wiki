@@ -160,6 +160,21 @@ class Script {
     }
 ```
 
+Once you have all the environment parameter, you are ready to launch the container.
+
+But before you launch the container, remember to create a file name `channel.py` under folder `/data/skype-rocketchat-bridge`.
+
+The content of the file will be something like this.
+
+```
+channel_id = {
+  'channel-ID-InRocketChat-1':'Channel-ID-InSkype1',
+  'channel-ID-InRocketChat-2':'Channel-ID-InSkype2',
+  'channel-ID-InRocketChat-3':'Channel-ID-InSkype3'
+}
+```
+Otherwise the message from RocketChat wouldn't be able to send Skype.
+
 ## How it work ?
 
 This is an overview how it work.
@@ -192,6 +207,11 @@ For message that has attachment, the script will download the attachment from Ro
 
 ## Why we build it ?
 
+Currently we are using free version of skype to communicate with customer. We have difficulty to manage the team member account in the group chat. The customer service personal either using their personal account or register a new account to join the group chat. When they resign or join another team, we will have to remove the team member from the group chat manually.
+
+By developing this bridge, all the customer service personal join the group chat in RocketChat (which manage by us with ldap authentication) and they will be able to communicate with the client who join the group chat in Skype. The Skype account which join the group will be manage by the customer service team lead and manager. Only one or two accounts need to hand over when the team lead or manager is changing.
+
 ## Things need to be done
 
 * Handle message send from bot
+* Script to find the channel id in skype
