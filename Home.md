@@ -185,7 +185,7 @@ It rely on SkPy to retrieve message from the group chat. The skype bot account i
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/SkypeToRocketChat.png)
 
-Each group chat that need to bridge the message will need to include the skype account that use by SkPy and the Azure bot. Any new message send to the group chat, SkPy will capture and process it then send it to RocketChat using Webhook configure at RocketChat.
+Each group chat that need to bridge the message will need to include the skype account that use by SkPy and the Azure bot. Any new message send to the group chat, SkPy will capture and process it then send it to RocketChat using Webhook configure at RocketChat. The group chat name from the Skype must be exist in the RocketChat, otherwise the message will be discard.
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/SkypeToRocketChat-Attachment.png)
 
@@ -199,7 +199,7 @@ For voice message, the script will base on the URL link in the message, download
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype.png)
 
-When there is new message in the selected group chat, Rocketchat webhook capture the message and send it to the python script. Then the script will pass the message to skype using Azure bot API interface base the channel mapping configuration.
+When there is new message in the selected group chat, Rocketchat webhook capture the message and send it to the python script. Then the script will pass the message to skype using Azure bot API interface base the channel mapping configuration. The script will forward the message base on the mapping in [channel.py](https://github.com/stevenfoong/skype-rocketchat-bridge/blob/master/channel.py).
 
 ![](https://github.com/stevenfoong/skype-rocketchat-bridge/raw/master/RocketChatToSkype-Attachment.png)
 
